@@ -1,0 +1,679 @@
+/* QUANTUM COMPUTING LAB - CUSTOM STYLESHEET */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap');
+
+/* Global Root Variables */
+:root {
+    --bg-cream: #FAF7F0;
+    --olive-primary: #687A45;
+    --olive-light: #E9EDDF;
+    --orange-primary: #D97732;
+    --orange-light: #F8E4D3;
+    --text-dark: #292B24;
+    --text-muted: #5C6053;
+    --card-bg: #FFFFFF;
+    --border-color: #E6E0D4;
+}
+
+/* Main App Container */
+.stApp {
+    background-color: var(--bg-cream);
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    color: var(--text-dark);
+}
+
+/* ============================================================ */
+/* SIDEBAR STYLING - LIGHT MODE & DARK MODE SAFE */
+/* ============================================================ */
+
+/* Native Sidebar Width & Styling */
+section[data-testid="stSidebar"] {
+    background-color: #FAF7F0 !important;
+    border-right: 1px solid var(--border-color) !important;
+    width: 290px !important;
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+/* Sidebar Brand Banner */
+.ql-sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.5rem 0 1rem 0;
+    border-bottom: 1px solid var(--border-color);
+    margin-bottom: 1rem;
+}
+
+.ql-brand-title {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--text-dark) !important;
+}
+
+.brand-logo-icon {
+    width: 28px;
+    height: 28px;
+    display: inline-block;
+    background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="%23687A45" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2"/><ellipse cx="12" cy="12" rx="9" ry="4" transform="rotate(30 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="4" transform="rotate(150 12 12)"/></svg>') no-repeat center / contain;
+}
+
+/* Sidebar Inactive Navigation Buttons (Secondary Kind) */
+section[data-testid="stSidebar"] div.stButton > button,
+section[data-testid="stSidebar"] button[kind="secondary"],
+section[data-testid="stSidebar"] button[data-testid="stBaseButton-secondary"] {
+    background-color: transparent !important;
+    color: var(--text-dark) !important;
+    font-weight: 600 !important;
+    font-size: 0.95rem !important;
+    padding: 0.55rem 0.9rem !important;
+    border-radius: 8px !important;
+    border: none !important;
+    box-shadow: none !important;
+    text-align: left !important;
+    width: 100% !important;
+    display: flex !important;
+    justify-content: flex-start !important;
+    align-items: center !important;
+    margin-bottom: 0.2rem !important;
+}
+
+section[data-testid="stSidebar"] div.stButton > button p,
+section[data-testid="stSidebar"] div.stButton > button span,
+section[data-testid="stSidebar"] button[kind="secondary"] p,
+section[data-testid="stSidebar"] button[kind="secondary"] span {
+    color: var(--text-dark) !important;
+    font-weight: 600 !important;
+    font-size: 0.95rem !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    display: inline-block !important;
+}
+
+section[data-testid="stSidebar"] div.stButton > button:hover,
+section[data-testid="stSidebar"] button[kind="secondary"]:hover {
+    background-color: var(--olive-light) !important;
+    color: var(--olive-primary) !important;
+}
+
+section[data-testid="stSidebar"] div.stButton > button:hover p,
+section[data-testid="stSidebar"] div.stButton > button:hover span,
+section[data-testid="stSidebar"] button[kind="secondary"]:hover p,
+section[data-testid="stSidebar"] button[kind="secondary"]:hover span {
+    color: var(--olive-primary) !important;
+}
+
+/* Sidebar Active Navigation Button (Primary Kind) */
+section[data-testid="stSidebar"] button[kind="primary"],
+section[data-testid="stSidebar"] button[data-testid="stBaseButton-primary"] {
+    background-color: var(--olive-light) !important;
+    color: var(--olive-primary) !important;
+    font-weight: 700 !important;
+    border: none !important;
+    border-left: 4px solid var(--olive-primary) !important;
+    border-radius: 4px 8px 8px 4px !important;
+    box-shadow: none !important;
+    width: 100% !important;
+    display: flex !important;
+    justify-content: flex-start !important;
+    align-items: center !important;
+}
+
+section[data-testid="stSidebar"] button[kind="primary"] p,
+section[data-testid="stSidebar"] button[kind="primary"] span {
+    color: var(--olive-primary) !important;
+    font-weight: 700 !important;
+    font-size: 0.95rem !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+/* Sidebar Theme Radio Labels */
+section[data-testid="stSidebar"] div[data-testid="stRadio"] label,
+section[data-testid="stSidebar"] div[data-testid="stRadio"] p,
+section[data-testid="stSidebar"] div[data-testid="stRadio"] span {
+    color: var(--text-dark) !important;
+    font-weight: 600 !important;
+    font-size: 0.9rem !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+/* Session History Expander & Footer Card in Sidebar */
+section[data-testid="stSidebar"] div[data-testid="stExpander"] {
+    background-color: var(--card-bg) !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: 10px !important;
+    color: var(--text-dark) !important;
+}
+
+/* ============================================================ */
+/* MAIN CONTENT BUTTONS - STRICTLY SCOPED TO MAIN AREA */
+/* ============================================================ */
+
+/* Primary Action & Download Buttons inside Main Container */
+.block-container div.stButton > button,
+.block-container div.stDownloadButton > button,
+.block-container div[data-testid="stDownloadButton"] > button {
+    background-color: var(--orange-primary) !important;
+    color: #FFFFFF !important;
+    font-weight: 700 !important;
+    font-size: 0.95rem !important;
+    padding: 0.65rem 1.4rem !important;
+    border-radius: 10px !important;
+    border: none !important;
+    box-shadow: 0 4px 10px rgba(217, 119, 50, 0.2) !important;
+    transition: all 0.2s ease-in-out !important;
+}
+
+.block-container div.stButton > button:hover,
+.block-container div.stDownloadButton > button:hover,
+.block-container div[data-testid="stDownloadButton"] > button:hover {
+    background-color: #C26322 !important;
+    color: #FFFFFF !important;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 14px rgba(217, 119, 50, 0.3) !important;
+}
+
+.block-container div.stButton > button:active,
+.block-container div.stDownloadButton > button:active,
+.block-container div[data-testid="stDownloadButton"] > button:active {
+    transform: translateY(1px);
+}
+
+/* Secondary Buttons inside Main Container */
+.block-container div.stButton > button[kind="secondary"] {
+    background-color: var(--card-bg) !important;
+    color: var(--text-dark) !important;
+    border: 1px solid var(--border-color) !important;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.04) !important;
+}
+
+.block-container div.stButton > button[kind="secondary"]:hover {
+    background-color: var(--olive-light) !important;
+    border-color: var(--olive-primary) !important;
+    color: var(--olive-primary) !important;
+}
+
+/* ============================================================ */
+/* CUSTOM CARDS & TYPOGRAPHY */
+/* ============================================================ */
+/* STREAMLIT TABS & WIDGET LABELS - HIGH CONTRAST */
+/* ============================================================ */
+
+/* Tab Bar Container */
+.stTabs [data-baseweb="tab-list"] {
+    background-color: transparent !important;
+    border-bottom: 2px solid var(--border-color) !important;
+    gap: 0.5rem !important;
+}
+
+/* Base Tab Button */
+.stTabs [data-baseweb="tab"] {
+    background-color: transparent !important;
+    border: none !important;
+    padding: 0.6rem 1.1rem !important;
+    border-radius: 8px 8px 0 0 !important;
+    font-weight: 600 !important;
+    font-size: 0.95rem !important;
+    color: var(--text-dark) !important;
+    transition: all 0.2s ease !important;
+}
+
+/* Inactive Tab Text & Children (Light Theme) */
+.stTabs [data-baseweb="tab"] p,
+.stTabs [data-baseweb="tab"] span,
+.stTabs [data-baseweb="tab"] div {
+    color: var(--text-dark) !important;
+    font-weight: 600 !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+/* Active Tab Styling (Light Theme) */
+.stTabs [aria-selected="true"],
+.stTabs [data-baseweb="tab"][aria-selected="true"] {
+    background-color: var(--olive-light) !important;
+    color: var(--olive-primary) !important;
+    font-weight: 700 !important;
+    border-bottom: 3px solid var(--olive-primary) !important;
+}
+
+.stTabs [aria-selected="true"] p,
+.stTabs [aria-selected="true"] span,
+.stTabs [aria-selected="true"] div,
+.stTabs [data-baseweb="tab"][aria-selected="true"] p,
+.stTabs [data-baseweb="tab"][aria-selected="true"] span,
+.stTabs [data-baseweb="tab"][aria-selected="true"] div {
+    color: var(--olive-primary) !important;
+    font-weight: 700 !important;
+}
+
+/* Tab Hover State */
+.stTabs [data-baseweb="tab"]:hover {
+    background-color: var(--olive-light) !important;
+    color: var(--olive-primary) !important;
+}
+
+.stTabs [data-baseweb="tab"]:hover p,
+.stTabs [data-baseweb="tab"]:hover span,
+.stTabs [data-baseweb="tab"]:hover div {
+    color: var(--olive-primary) !important;
+}
+
+/* Streamlit Slider & Widget Labels (Light Theme) */
+div[data-testid="stWidgetLabel"] label,
+div[data-testid="stWidgetLabel"] p,
+div[data-testid="stWidgetLabel"] span,
+div[data-testid="stWidgetLabel"] div,
+label[data-testid="stWidgetLabel"],
+.stSlider label,
+.stSlider label p,
+.stSlider label span {
+    color: var(--text-dark) !important;
+    font-weight: 700 !important;
+    font-size: 0.92rem !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+.ql-card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    padding: 1.25rem;
+    box-shadow: 0 4px 15px rgba(41, 43, 36, 0.03);
+    height: 100%;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ql-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(41, 43, 36, 0.05);
+}
+
+.ql-icon-wrapper {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background-color: var(--orange-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 0.85rem;
+}
+
+.ql-icon-wrapper.olive {
+    background-color: var(--olive-light);
+}
+
+.ql-title {
+    font-size: 2.4rem;
+    font-weight: 800;
+    color: var(--text-dark);
+    line-height: 1.15;
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.02em;
+}
+
+.ql-subtitle {
+    font-size: 1.05rem;
+    color: var(--text-muted);
+    font-weight: 500;
+    margin-bottom: 1.5rem;
+    line-height: 1.5;
+}
+
+.ql-badge {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--olive-primary);
+    background-color: var(--olive-light);
+    padding: 0.35rem 0.75rem;
+    border-radius: 20px;
+    margin-bottom: 1rem;
+}
+
+.ql-explanation-box {
+    background-color: var(--olive-light);
+    border-left: 5px solid var(--olive-primary);
+    border-radius: 12px;
+    padding: 1.1rem;
+    margin-top: 1rem;
+}
+
+.ql-explanation-title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--olive-primary);
+    margin-bottom: 0.4rem;
+}
+
+.ql-explanation-text {
+    font-size: 0.92rem;
+    color: var(--text-dark);
+    line-height: 1.5;
+}
+
+.ql-summary-box {
+    background-color: var(--orange-light);
+    border: 1px solid var(--orange-primary);
+    border-radius: 12px;
+    padding: 1rem;
+    margin-bottom: 1rem;
+}
+
+/* ============================================================ */
+/* NATIVE STREAMLIT TABLE STYLING */
+/* ============================================================ */
+
+div[data-testid="stTable"],
+div[data-testid="stTable"] table,
+.stTable,
+.stTable table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    background-color: #FFFFFF !important;
+    color: #292B24 !important;
+    border: 1px solid #E6E0D4 !important;
+    border-radius: 10px !important;
+    overflow: hidden !important;
+    margin-top: 0.5rem !important;
+    margin-bottom: 1rem !important;
+}
+
+div[data-testid="stTable"] table thead tr th,
+div[data-testid="stTable"] table th,
+.stTable table thead tr th,
+.stTable table th {
+    background-color: #E9EDDF !important;
+    color: #687A45 !important;
+    font-weight: 700 !important;
+    font-size: 0.9rem !important;
+    padding: 0.65rem 1rem !important;
+    border: 1px solid #E6E0D4 !important;
+    border-bottom: 2px solid #E6E0D4 !important;
+    text-align: left !important;
+}
+
+div[data-testid="stTable"] table thead tr th *,
+div[data-testid="stTable"] table th *,
+.stTable table thead tr th * {
+    color: #687A45 !important;
+    font-weight: 700 !important;
+}
+
+div[data-testid="stTable"] table tbody tr td,
+div[data-testid="stTable"] table tbody tr th,
+div[data-testid="stTable"] table td,
+.stTable table tbody tr td,
+.stTable table tbody tr th {
+    background-color: #FFFFFF !important;
+    color: #292B24 !important;
+    font-size: 0.9rem !important;
+    font-weight: 600 !important;
+    padding: 0.6rem 1rem !important;
+    border: 1px solid #E6E0D4 !important;
+    text-align: left !important;
+}
+
+div[data-testid="stTable"] table tbody tr td *,
+div[data-testid="stTable"] table tbody tr th *,
+.stTable table tbody tr td *,
+.stTable table tbody tr th * {
+    color: #292B24 !important;
+}
+
+div[data-testid="stTable"] table tbody tr td:last-child,
+div[data-testid="stTable"] table tbody tr td:last-child *,
+.stTable table tbody tr td:last-child,
+.stTable table tbody tr td:last-child * {
+    color: #687A45 !important;
+    font-weight: 700 !important;
+}
+
+/* Remove standard streamlit top header whitespace */
+.block-container {
+    padding-top: 2rem !important;
+    padding-bottom: 3rem !important;
+}
+
+/* Streamlit header & native sidebar controls */
+#MainMenu { visibility: hidden; }
+footer { visibility: hidden; }
+
+header[data-testid="stHeader"] {
+    background: transparent !important;
+}
+
+header[data-testid="stHeader"] button,
+button[data-testid="stSidebarCollapseButton"],
+div[data-testid="stSidebarCollapsedControl"] {
+    visibility: visible !important;
+    display: flex !important;
+    color: #687A45 !important;
+}
+
+/* ============================================================ */
+/* DARK THEME OVERRIDES */
+/* ============================================================ */
+
+.dark-theme .stApp {
+    background-color: #171914 !important;
+    color: #F4F1E8 !important;
+}
+
+.dark-theme section[data-testid="stSidebar"] {
+    background-color: #20231C !important;
+    border-right: 1px solid #3A4032 !important;
+}
+
+/* Dark Mode Tabs */
+.dark-theme .stTabs [data-baseweb="tab-list"] {
+    border-bottom-color: #3A4032 !important;
+}
+
+.dark-theme .stTabs [data-baseweb="tab"] {
+    color: #F4F1E8 !important;
+}
+
+.dark-theme .stTabs [data-baseweb="tab"] p,
+.dark-theme .stTabs [data-baseweb="tab"] span,
+.dark-theme .stTabs [data-baseweb="tab"] div {
+    color: #F4F1E8 !important;
+    font-weight: 600 !important;
+}
+
+.dark-theme .stTabs [aria-selected="true"],
+.dark-theme .stTabs [data-baseweb="tab"][aria-selected="true"] {
+    background-color: #2C3524 !important;
+    color: #8FA66A !important;
+    border-bottom: 3px solid #8FA66A !important;
+}
+
+.dark-theme .stTabs [aria-selected="true"] p,
+.dark-theme .stTabs [aria-selected="true"] span,
+.dark-theme .stTabs [aria-selected="true"] div,
+.dark-theme .stTabs [data-baseweb="tab"][aria-selected="true"] p,
+.dark-theme .stTabs [data-baseweb="tab"][aria-selected="true"] span,
+.dark-theme .stTabs [data-baseweb="tab"][aria-selected="true"] div {
+    color: #8FA66A !important;
+    font-weight: 700 !important;
+}
+
+.dark-theme .stTabs [data-baseweb="tab"]:hover {
+    background-color: #2C3524 !important;
+    color: #8FA66A !important;
+}
+
+.dark-theme .stTabs [data-baseweb="tab"]:hover p,
+.dark-theme .stTabs [data-baseweb="tab"]:hover span,
+.dark-theme .stTabs [data-baseweb="tab"]:hover div {
+    color: #8FA66A !important;
+}
+
+/* Dark Mode Widget Labels */
+.dark-theme div[data-testid="stWidgetLabel"] label,
+.dark-theme div[data-testid="stWidgetLabel"] p,
+.dark-theme div[data-testid="stWidgetLabel"] span,
+.dark-theme div[data-testid="stWidgetLabel"] div,
+.dark-theme label[data-testid="stWidgetLabel"],
+.dark-theme .stSlider label,
+.dark-theme .stSlider label p,
+.dark-theme .stSlider label span {
+    color: #F4F1E8 !important;
+    font-weight: 700 !important;
+}
+
+.dark-theme section[data-testid="stSidebar"] p,
+.dark-theme section[data-testid="stSidebar"] span,
+.dark-theme section[data-testid="stSidebar"] label,
+.dark-theme section[data-testid="stSidebar"] div {
+    color: #F4F1E8 !important;
+}
+
+.dark-theme .ql-brand-title {
+    color: #F4F1E8 !important;
+}
+
+.dark-theme section[data-testid="stSidebar"] div.stButton > button,
+.dark-theme section[data-testid="stSidebar"] button[kind="secondary"] {
+    background-color: transparent !important;
+    color: #C7C9BE !important;
+}
+
+.dark-theme section[data-testid="stSidebar"] div.stButton > button p,
+.dark-theme section[data-testid="stSidebar"] div.stButton > button span,
+.dark-theme section[data-testid="stSidebar"] button[kind="secondary"] p,
+.dark-theme section[data-testid="stSidebar"] button[kind="secondary"] span {
+    color: #C7C9BE !important;
+}
+
+.dark-theme section[data-testid="stSidebar"] div.stButton > button:hover,
+.dark-theme section[data-testid="stSidebar"] button[kind="secondary"]:hover {
+    background-color: #2C3524 !important;
+    color: #8FA66A !important;
+}
+
+.dark-theme section[data-testid="stSidebar"] div.stButton > button:hover p,
+.dark-theme section[data-testid="stSidebar"] div.stButton > button:hover span,
+.dark-theme section[data-testid="stSidebar"] button[kind="secondary"]:hover p,
+.dark-theme section[data-testid="stSidebar"] button[kind="secondary"]:hover span {
+    color: #8FA66A !important;
+}
+
+.dark-theme section[data-testid="stSidebar"] button[kind="primary"] {
+    background-color: #2C3524 !important;
+    color: #F4F1E8 !important;
+    border-left: 4px solid #8FA66A !important;
+}
+
+.dark-theme section[data-testid="stSidebar"] button[kind="primary"] p,
+.dark-theme section[data-testid="stSidebar"] button[kind="primary"] span {
+    color: #F4F1E8 !important;
+    font-weight: 700 !important;
+}
+
+.dark-theme section[data-testid="stSidebar"] div[data-testid="stRadio"] label,
+.dark-theme section[data-testid="stSidebar"] div[data-testid="stRadio"] p,
+.dark-theme section[data-testid="stSidebar"] div[data-testid="stRadio"] span {
+    color: #F4F1E8 !important;
+}
+
+.dark-theme section[data-testid="stSidebar"] div[data-testid="stExpander"] {
+    background-color: #242820 !important;
+    border: 1px solid #3A4032 !important;
+}
+
+.dark-theme .ql-card {
+    background-color: #242820 !important;
+    border-color: #3A4032 !important;
+    color: #F4F1E8 !important;
+}
+
+.dark-theme .ql-title {
+    color: #F4F1E8 !important;
+}
+
+.dark-theme .ql-subtitle {
+    color: #C7C9BE !important;
+}
+
+.dark-theme .ql-badge {
+    color: #8FA66A !important;
+    background-color: #2C3524 !important;
+}
+
+.dark-theme .ql-explanation-box {
+    background-color: #2C3524 !important;
+    border-left-color: #8FA66A !important;
+}
+
+.dark-theme .ql-explanation-title {
+    color: #8FA66A !important;
+}
+
+.dark-theme .ql-explanation-text {
+    color: #F4F1E8 !important;
+}
+
+.dark-theme .ql-summary-box {
+    background-color: #3D291B !important;
+    border-color: #E58A4A !important;
+}
+
+.dark-theme div[data-testid="stTable"],
+.dark-theme div[data-testid="stTable"] table,
+.dark-theme .stTable table {
+    background-color: #242820 !important;
+    color: #F4F1E8 !important;
+    border-color: #3A4032 !important;
+}
+
+.dark-theme div[data-testid="stTable"] table thead tr th,
+.dark-theme div[data-testid="stTable"] table th,
+.dark-theme .stTable table thead tr th {
+    background-color: #2C3524 !important;
+    color: #8FA66A !important;
+    border-color: #3A4032 !important;
+}
+
+.dark-theme div[data-testid="stTable"] table thead tr th *,
+.dark-theme div[data-testid="stTable"] table th * {
+    color: #8FA66A !important;
+}
+
+.dark-theme div[data-testid="stTable"] table tbody tr td,
+.dark-theme div[data-testid="stTable"] table tbody tr th,
+.dark-theme div[data-testid="stTable"] table td,
+.dark-theme .stTable table tbody tr td,
+.dark-theme .stTable table tbody tr th {
+    background-color: #242820 !important;
+    color: #F4F1E8 !important;
+    border-color: #3A4032 !important;
+}
+
+.dark-theme div[data-testid="stTable"] table tbody tr td *,
+.dark-theme div[data-testid="stTable"] table tbody tr th * {
+    color: #F4F1E8 !important;
+}
+
+.dark-theme div[data-testid="stTable"] table tbody tr td:last-child,
+.dark-theme div[data-testid="stTable"] table tbody tr td:last-child * {
+    color: #8FA66A !important;
+}
+
+.dark-theme .block-container div.stButton > button[kind="secondary"] {
+    background-color: #242820 !important;
+    color: #F4F1E8 !important;
+    border-color: #3A4032 !important;
+}
+
+.dark-theme .block-container div.stButton > button[kind="secondary"]:hover {
+    background-color: #2C3524 !important;
+    border-color: #8FA66A !important;
+    color: #8FA66A !important;
+}
