@@ -10,7 +10,7 @@ Quantum Computing Lab is an educational web application built using **Python, St
 
 ## Live Demo
 
-**Live Application:** [Add your Streamlit deployment URL]
+**Live Application:** (https://quantum-computing-lab.streamlit.app/)
 
 **GitHub Repository:** https://github.com/sudha-koppineedi/Quantum-Computing-Lab
 
