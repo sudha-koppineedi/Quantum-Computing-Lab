@@ -2,132 +2,256 @@
 
 **An Interactive Simulator for Fundamental Quantum Computing Concepts**
 
-Quantum Computing Lab is a clean, beginner-friendly educational web application built with **Python**, **Streamlit**, **Qiskit**, and **Qiskit Aer**. It enables users and students to explore foundational quantum computing principles through local quantum-circuit simulations, visual circuit diagrams, probability distributions, and structured concept guides—without requiring cloud quantum hardware or external API keys.
+Explore the fundamentals of quantum computing through interactive experiments, simulated quantum circuits, and visual probability analysis.
+
+Quantum Computing Lab is an educational web application built using **Python, Streamlit, Qiskit, and Qiskit Aer**. It provides a hands-on environment for understanding core quantum computing principles through local circuit simulations, visual circuit representations, probability distributions, and structured learning modules.
+
+> No quantum hardware or external API keys required. All experiments run locally using Qiskit Aer.
+
+## Live Demo
+
+**Live Application:** [Add your Streamlit deployment URL]
+
+**GitHub Repository:** https://github.com/sudha-koppineedi/Quantum-Computing-Lab
 
 ---
 
-## Key Features
+## Features
 
-### 1. Home Page
-- **Hero Section**: Introduces quantum computing with direct navigation to experiments (`Start Experiment`) and conceptual guides (`Learn More`), paired with an animated Bloch-sphere-inspired quantum visual centerpiece.
-- **Interactive Experiment Previews**: Quick-launch cards for **Superposition**, **Entanglement**, and **Interference**.
-- **Qubit & Bloch Sphere Primer**: Visual and mathematical overview of a qubit ($|\Psi\rangle = \alpha|0\rangle + \beta|1\rangle$) with a theme-adaptive Bloch sphere illustration.
+### 1. Interactive Dashboard
 
-### 2. Interactive Quantum Experiments (Local Qiskit Aer)
+- Clean, responsive interface with a dedicated landing page.
+- Animated Bloch-sphere-inspired visual centerpiece.
+- Quick navigation to Superposition, Entanglement, and Interference experiments.
+- Introductory explanation of qubits and their mathematical representation.
 
-- **Superposition (`H -> Measure`)**:
-  - Applies a Hadamard (`H`) gate to a single qubit initialized in $|0\rangle$ to create the equal superposition $(|0\rangle + |1\rangle)/\sqrt{2}$.
-  - Configurable shot counts (`100`, `256`, `512`, `1024`, `2048`, `4096`) showing an approximate 50/50 distribution across $|0\rangle$ and $|1\rangle$.
+### 2. Quantum Experiments
 
-- **Entanglement (`H -> CNOT -> Measure`)**:
-  - Prepares the two-qubit Bell state $|\Phi^+\rangle = (|00\rangle + |11\rangle)/\sqrt{2}$ using a Hadamard gate on `q0` followed by a `CNOT` (`cx(0, 1)`) gate.
-  - Explicitly tracks all four basis states (`00`, `01`, `10`, `11`), demonstrating correlated outcomes (`~50%` `|00⟩`, `~50%` `|11⟩`, `0%` `|01⟩`/`|10⟩`).
+**Superposition — Hadamard Gate**
 
-- **Interference Demonstration (Two-Case Comparison)**:
-  - **Case 1 — Without Phase Change (`H -> H -> Measure`)**: Two consecutive Hadamard gates cause constructive interference for $|0\rangle$ and destructive interference for $|1\rangle$, returning the qubit to $|0\rangle$ (`~100%`).
-  - **Case 2 — With Phase Change (`H -> Z -> H -> Measure`)**: A Pauli-`Z` gate introduces a $180^\circ$ ($\pi$ radian) relative phase flip on $|1\rangle$ between Hadamard gates, flipping interference to yield $|1\rangle$ (`~100%`).
-  - Configurable shot counts (`100`, `256`, `512`, `1024`, `2048`) per case.
+- Initializes a single qubit in the computational basis state |0⟩.
+- Applies a Hadamard (H) gate to create an equal superposition.
+- Measures the qubit to observe approximately 50% probability for each outcome.
+- Supports configurable shot counts from 100 to 4096.
 
-### 3. Results Analysis & Session Tracking
-- **Experiment Summary Card**: Displays experiment name, total shots executed, and most observed state with exact percentage calculated from `count / total_counts`.
-- **Visualizations & Tables**: Theme-adaptive **Matplotlib** probability bar chart and native **Streamlit** `st.table` probability breakdown.
-- **CSV Export**: One-click download of simulation counts and probabilities (`state,count,probability`).
-- **Session History**: Sidebar expander logging recent runs (experiment name, shot count, top state, and timestamp) with a clear-history option.
+**Entanglement — Bell State Preparation**
 
-### 4. Learn Page
-- Dedicated educational cards covering five foundational concepts:
-  1. **Qubit**
-  2. **Superposition**
-  3. **Entanglement**
-  4. **Interference**
-  5. **Measurement**
-- Includes direct links to launch the corresponding interactive experiments.
+- Constructs the Bell state |Φ⁺⟩ = (|00⟩ + |11⟩)/√2.
+- Applies a Hadamard gate followed by a CNOT gate.
+- Demonstrates quantum correlations through measurement.
+- Displays all four computational basis states, including outcomes with zero counts.
 
-### 5. Light & Dark Theme Support
-- Instant theme switching from the sidebar (`Light` / `Dark`), adapting page backgrounds, cards, tables, SVG circuit diagrams, Bloch sphere illustrations, and Matplotlib charts.
+**Quantum Interference — Phase Comparison**
+
+Two circuit configurations demonstrate the effect of relative phase on measurement outcomes:
+
+| Configuration | Circuit | Expected Outcome |
+|---|---|---|
+| Without phase change | H → H → Measure | |0⟩ |
+| With phase change | H → Z → H → Measure | |1⟩ |
+
+- Demonstrates constructive and destructive interference.
+- Compares measurement distributions across both configurations.
+- Supports configurable shot counts from 100 to 2048 per case.
+
+### 3. Simulation Results & Analysis
+
+- **Experiment Summary:** Displays the experiment name, total shots, and most frequently observed state.
+- **Probability Analysis:** Calculates outcome probabilities from measurement counts.
+- **Visual Results:** Displays probability distributions through Matplotlib bar charts.
+- **Probability Tables:** Presents state-wise counts and probabilities using Streamlit tables.
+- **CSV Export:** Allows users to download simulation results for further analysis.
+- **Session History:** Maintains recent experiment records, including experiment name, shot count, dominant state, and timestamp.
+
+### 4. Interactive Learning Module
+
+A dedicated learning section introduces five foundational concepts:
+
+1. Qubit
+2. Superposition
+3. Entanglement
+4. Interference
+5. Measurement
+
+Each concept includes an explanation and links to relevant interactive experiments.
+
+### 5. Light & Dark Themes
+
+The application supports two visual themes with adaptive styling across:
+
+- Backgrounds and interface cards.
+- Navigation and sidebar components.
+- Quantum circuit diagrams and Bloch sphere illustrations.
+- Probability tables and Matplotlib charts.
+
+---
+
+## Application Preview
+
+Add screenshots of your application here to showcase the interface and experiments.
+
+Suggested screenshots:
+
+- Home dashboard
+- Superposition experiment results
+- Entanglement circuit and probability distribution
+- Interference comparison
+- Learn page
+
+---
+
+## Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| Python | Core application logic |
+| Streamlit | Interactive web application |
+| Qiskit | Quantum circuit construction |
+| Qiskit Aer | Local quantum circuit simulation |
+| Matplotlib | Probability visualization |
+| Pandas | Tabular data processing |
+
+---
+
+## Project Architecture
+
+```text
+Quantum-Computing-Lab/
+│
+├── app.py
+├── requirements.txt
+├── README.md
+│
+├── quantum/
+│   ├── __init__.py
+│   └── simulator.py
+│
+├── ui/
+│   ├── __init__.py
+│   ├── components.py
+│   ├── icons.py
+│   ├── plots.py
+│   └── styles.css
+│
+└── views/
+    ├── __init__.py
+    ├── home.py
+    ├── experiments.py
+    └── learn.py
+```
+
+### Architecture Overview
+
+- **app.py:** Application entry point, navigation, theme management, and session state.
+- **quantum/:** Quantum circuit definitions and simulation logic.
+- **ui/:** Reusable interface components, styling, icons, and visualizations.
+- **views/:** Individual application pages and experiment interfaces.
 
 ---
 
 ## Color Palette
 
-| Role | Light Mode | Dark Mode |
-| :--- | :--- | :--- |
-| **Background** | `#FAF7F0` (Soft Cream) | `#171914` (Deep Olive Charcoal) |
-| **Sidebar Surface** | `#FAF7F0` | `#20231C` |
-| **Card Surface** | `#FFFFFF` | `#242820` |
-| **Primary Olive Accent** | `#687A45` | `#8FA66A` |
-| **Warm Orange Accent** | `#D97732` | `#E58A4A` |
-| **Primary Text** | `#292B24` | `#F4F1E8` |
-| **Border** | `#E6E0D4` | `#3A4032` |
+| Design Element | Light Theme | Dark Theme |
+|---|---|---|
+| Background | `#FAF7F0` | `#171914` |
+| Sidebar | `#FAF7F0` | `#20231C` |
+| Card Surface | `#FFFFFF` | `#242820` |
+| Primary Accent | `#687A45` | `#8FA66A` |
+| Secondary Accent | `#D97732` | `#E58A4A` |
+| Primary Text | `#292B24` | `#F4F1E8` |
+| Border | `#E6E0D4` | `#3A4032` |
 
 ---
 
-## Project Structure
+## Getting Started
 
-```text
-Quantum lab/
-├── app.py                  # Main Streamlit entrypoint, sidebar navigation, and theme state
-├── requirements.txt        # Python package dependencies
-├── README.md               # Project overview and setup guide
-│
-├── quantum/                # Local quantum circuit definitions & simulation engine
-│   ├── __init__.py
-│   └── simulator.py        # Qiskit & Qiskit Aer circuits (Superposition, Entanglement, Interference)
-│
-├── ui/                     # Styling, visualizations, icons, and reusable UI blocks
-│   ├── __init__.py
-│   ├── components.py       # Theme loader, hero animation, Bloch sphere, SVG circuits, summary & tables
-│   ├── icons.py            # Base64-encoded monochrome SVG line icons
-│   ├── plots.py            # Theme-aware Matplotlib probability bar chart renderer
-│   └── styles.css          # Custom Light/Dark CSS styling for cards, tabs, tables, and sidebar
-│
-└── views/                  # Page renderers
-    ├── __init__.py
-    ├── home.py             # Landing page with hero visual, experiment previews, and Qubit primer
-    ├── experiments.py      # Interactive Superposition, Entanglement, and 2-case Interference pages
-    └── learn.py            # 5-concept educational guide (Qubit, Superposition, Entanglement, Interference, Measurement)
-```
+### Prerequisites
 
----
-
-## Tech Stack
-
-- **Python 3.10+** — Core runtime
-- **Qiskit (`>=1.0.0`) & Qiskit Aer (`>=0.13.0`)** — Local quantum circuit construction and `AerSimulator` execution
-- **Streamlit (`>=1.30.0`)** — Interactive web interface and session state management
-- **Matplotlib (`>=3.7.0`)** — Probability distribution bar charts
-- **Pandas** — Tabular probability formatting
-
----
-
-## Getting Started (Run Locally)
+- Python 3.10 or a compatible supported Python version.
+- Git.
+- pip package manager.
 
 ### 1. Clone the Repository
+
 ```bash
-git clone <your-github-repository-url>
-cd "Quantum lab"
+git clone https://github.com/sudha-koppineedi/Quantum-Computing-Lab.git
+cd Quantum-Computing-Lab
 ```
 
-### 2. Create & Activate a Virtual Environment
-- **Windows (PowerShell)**:
-  ```powershell
-  python -m venv .venv
-  .\.venv\Scripts\Activate.ps1
-  ```
-- **Linux / macOS**:
-  ```bash
-  python3 -m venv .venv
-  source .venv/bin/activate
-  ```
+### 2. Create a Virtual Environment
+
+**Windows (PowerShell)**
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+```
+
+**Linux / macOS**
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+```
 
 ### 3. Install Dependencies
+
 ```bash
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 ```
 
-### 4. Launch the Application
+### 4. Run the Application
+
 ```bash
-streamlit run app.py
+python -m streamlit run app.py
 ```
 
-Open your browser at `http://localhost:8501`.
+Open your browser and navigate to:
+
+```text
+http://localhost:8501
+```
+
+---
+
+## Deployment
+
+The application is deployed using **Streamlit Community Cloud**.
+
+To deploy your own instance:
+
+1. Fork or upload this repository to GitHub.
+2. Sign in to Streamlit Community Cloud using GitHub.
+3. Select the repository and `main` branch.
+4. Set the main file path to `app.py`.
+5. Deploy the application.
+
+---
+
+## Future Enhancements
+
+Potential improvements include:
+
+- Additional quantum gates and circuit configurations.
+- Interactive Bloch sphere manipulation.
+- More quantum algorithms and circuit demonstrations.
+- Advanced probability and state-vector visualizations.
+- Experiment comparison and downloadable reports.
+
+---
+
+## Learning Outcomes
+
+Through this project, users can explore:
+
+- Fundamental quantum computing principles.
+- Quantum circuit construction and gate operations.
+- Quantum state measurement and probability distributions.
+- Simulation using Qiskit Aer.
+- Building interactive scientific applications using Python and Streamlit.
+
+---
+
+## License
+
+This project is available for educational and learning purposes. Add a LICENSE file to specify the terms under which others may use, modify, and distribute the code.
